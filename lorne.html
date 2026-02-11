@@ -1,0 +1,375 @@
+
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>what the helly </title>
+  <style>
+    body {
+      background: #313631;
+      font-family: 'arial', serif;
+      font-weight: 600;
+      letter-spacing: 1,5px;
+      color: white;
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    h1 {
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+      font-weight: 1000; 
+    }
+
+    button {
+      margin-top: 30px;
+      font-family: 'arial', serif;
+      font-weight: 600;
+      letter-spacing: 1,5px;
+      padding: 12px 24px;
+      font-size: px;
+      border: none;
+      border-radius: 20px;
+      background-color: #434a3d;
+      color: white;
+      cursor: pointer;
+      position: fixed;
+      transition: all 0.2s ease-out;
+    }
+
+    #imageContainer {
+      display: none;
+      font-family: 'arial', serif;
+      font-weight: 600;
+      margin-top: 30px;
+      text-align: center;
+      background: #313631;
+      padding: 20px;
+     
+      
+    }
+
+    #imageContainer img {
+      max-width: 250px;
+      max-height: 250px;
+      border-radius: 10px;
+    }
+
+    #imageContainer p {
+      margin-top: 15px;
+      font-size: 20px;
+    }
+
+     */
+    .hintButton {
+      display: inline-block;
+      font-family: 'arial', serif;
+      margin: 8px 0 0 0;
+      padding: 8px 16px;
+      font-size: 14px;
+      border: none;
+      border-radius: 20px;
+      background-color: #7d8674;
+      color: white;
+      cursor: pointer;
+      transition: all 0.2s ease-out;
+    }
+    .hintButton:hover { transform: translateY(-3px); }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+    
+    #sikeOverlay {
+      display: none;
+      font-family: 'arial', serif;
+      position: fixed;
+      inset: 0;
+      background: #313631;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    #sikeText {
+      font-size: 100px;
+      font-family: 'arial', serif;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-transform: uppercase;
+      background: transparent;
+
+        animation: none;
+      text-shadow: 0 0 0 rgba(255,77,77,0);
+      transform-origin: center;
+    }
+
+      #afterText {
+        font-size: 20px;
+        font-family: 'arial', serif;
+        font-weight: 700;
+        color: #fff;
+        display: none;
+        opacity: 0;
+        transition: opacity 200ms ease-in;
+      }
+    @keyframes land {
+      0% {
+        transform: translateY(-220px) scale(0.95) rotate(-6deg);
+        opacity: 0;
+      }
+      60% {
+        transform: translateY(18px) scale(1.08) rotate(3deg);
+        opacity: 1;
+      }
+      85% {
+        transform: translateY(-8px) scale(0.98) rotate(-1deg);
+      }
+      100% {
+        transform: translateY(0) scale(1) rotate(0);
+        opacity: 1;
+      }
+    }#pinOverlay {
+  position: center;
+  inset: 0;
+  background: #313631;
+  display: none;            
+  align-items: center;
+  justify-content: center;
+  z-index: 9998;
+}
+
+#pinBox {
+  position: fixed;
+  inset: 0; 
+  background: #313631;
+  display: none; 
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; 
+  gap: 40px; 
+  z-index: 9998;
+  text-align: center;
+}
+
+#pinBox input {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: none;
+  width: 180px; 
+}
+
+#pinBox button {
+   margin-top: 250px;
+      padding: 12px 24px;
+      font-size: px;
+      border: none;
+      border-radius: 20px;
+      background-color: #7d8674;
+      color: white;
+      cursor: pointer;
+      position: fixed;
+  margin-bottom: 60px;
+}
+            
+#pinError {
+  color: rgb(186, 170, 178);
+  display: none;
+  margin-top: 200px;
+  margin-bottom: 100px;
+   }
+
+#secretImageContainer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #313631;
+  z-index: 10000;
+
+  text-align: bottom;
+}
+
+  </style>
+</head>
+<body>
+
+  <h1>lorenz,
+     i need to tell you something very important</h1>
+  <button onclick="showImage()">u'll have to catch me first tho</button>
+  
+  <div id="imageContainer">
+    <img src="xdd.jpg" alt="cat" onclick="onImageClick()">
+    <p style="text-align: center; font-size: 15px;">you stink</p>
+  </div>
+
+  <div id="sikeOverlay" style="display:none; position:fixed; inset:0; background:#313631; color:white;">
+    <div style="display:flex; flex-direction:column; align-items:center; gap:18px;">
+      <span id="sikeText">teheee</span>
+      <span id="afterText">no, now fr tho</span>
+    
+      <span id="pinBox" style="display:none; flex-direction:column; align-items:center; gap:30px;">
+      <span style="font-size: 15px; font-weight: 700;">tell me the date when we met and i'll let you see the real message</span>
+      <input type="password" id="pinInput" placeholder="DDMMYYYY" style="padding: 10px; font-size: 16px; border-radius: 5px; border: none;">
+      <button onclick="checkPin()">unlock</button>
+      <span id="pinError" style="color: rgb(186, 170, 178); display: none; margin-top: 10px;">WOMP WOMP</span>
+   </div>
+
+    <div id="secretImageContainer">
+  <img src="heart.jpg" style="max-width:300px;">
+  <p id="bottomText" style="text-align: center; font-size: 15px;">i will always love you 3000 times more</p>
+</div>
+    
+
+
+<script>
+    const button = document.querySelector('button');
+    const minDistance = 100;
+    const margin = 40;
+    let isMoving = true;
+    let imageHideTimeout = null;
+
+    function positionButtonAtCenter() {
+      button.style.left = '50%';
+      button.style.top = '50%';
+      button.style.transform = 'translate(-50%, -50%)';
+    }
+
+    function showSikeOverlay() {
+  const overlay = document.getElementById('sikeOverlay');
+  const sike = document.getElementById('sikeText');
+  const after = document.getElementById('afterText');
+  const pin = document.getElementById('pinBox');
+
+  overlay.style.display = 'flex';
+  sike.style.display = 'inline-block';
+  after.style.display = 'none';
+  pin.style.display = 'none'; 
+
+
+  sike.style.animation = 'land 0.6s cubic-bezier(0.2,1,0.3,1) forwards';
+
+  
+  setTimeout(() => {
+    sike.style.display = 'none';
+    after.style.display = 'inline-block';
+    after.style.opacity = 1;
+  }, 700);
+
+
+  setTimeout(() => {
+    pin.style.display = 'flex';
+    after.style.display = 'none';
+  }, 2000);
+}
+
+
+    function showImage() {
+      document.getElementById("imageContainer").style.display = "block";
+      document.querySelector('button').style.display = "none";
+      
+      imageHideTimeout = setTimeout(() => {
+        const img = document.getElementById("imageContainer");
+        if (img) img.style.display = "none";
+        
+        setTimeout(() => {
+          showSikeOverlay();
+        }, 200);
+      }, 30000);
+    }
+
+    function onImageClick() {
+      
+      const img = document.getElementById("imageContainer");
+      if (img) img.style.display = "none";
+      
+      if (imageHideTimeout) {
+        clearTimeout(imageHideTimeout);
+        imageHideTimeout = null;
+      }
+      
+      setTimeout(() => {
+        showSikeOverlay();
+      }, 200);
+    }
+
+    function moveButtonAway(mouseX, mouseY) {
+      if (!isMoving) return;
+
+      const rect = button.getBoundingClientRect();
+      const buttonCenterX = rect.left + rect.width / 2;
+      const buttonCenterY = rect.top + rect.height / 2;
+
+      const distance = Math.sqrt(
+        Math.pow(mouseX - buttonCenterX, 2) + Math.pow(mouseY - buttonCenterY, 2)
+      );
+
+      if (distance < minDistance) {
+        let newX, newY;
+        let validPosition = false;
+
+        while (!validPosition) {
+          newX = Math.random() * (window.innerWidth - rect.width - 2 * margin) + margin;
+          newY = Math.random() * (window.innerHeight - rect.height - 2 * margin) + margin;
+
+          const newDistance = Math.sqrt(
+            Math.pow(mouseX - newX, 2) + Math.pow(mouseY - newY, 2)
+          );
+
+          if (newDistance > minDistance + 50) {
+            validPosition = true;
+          }
+        }
+
+        button.style.left = newX + 'px';
+        button.style.top = newY + 'px';
+        button.style.transform = 'none';
+      }
+    }
+
+    positionButtonAtCenter();
+
+    const moveHandler = function (e) {
+      moveButtonAway(e.clientX, e.clientY);
+    };
+
+    
+    setTimeout(() => {
+      isMoving = false;
+      document.removeEventListener('mousemove', moveHandler);
+      const rect = button.getBoundingClientRect();
+      button.style.left = '50%';
+      button.style.top = (window.innerHeight - rect.height - margin) + 'px';
+      button.style.transform = 'translateX(-50%)';
+    }, 10000);
+
+    document.addEventListener('mousemove', moveHandler);
+
+  
+function checkPin() {
+  const correctPin = "01012025";
+  const enteredPin = document.getElementById("pinInput").value;
+
+  if (enteredPin === correctPin) {
+    document.getElementById("pinBox").style.display = "none";
+
+    const container = document.getElementById("secretImageContainer");
+    container.style.display = "flex";
+  } else {
+    document.getElementById("pinError").style.display = "block";
+  }
+}
+
+
+
+</script>
+</body>
+</html>
